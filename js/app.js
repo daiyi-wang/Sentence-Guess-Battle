@@ -93,8 +93,9 @@ function renderRobot(player, mistakes) {
   const img = $(`#player-${player}-robot`); const fallback = $(`#player-${player}-fallback`); fallback.replaceChildren();
   for (let i=1;i<=6;i++) { const pip=document.createElement('span'); if(i<=mistakes)pip.className='filled'; fallback.append(pip); }
   fallback.setAttribute('aria-label', `${mistakes} of 6 mistakes`);
-  if (mistakes) { img.src = imageAssets.robots[player](mistakes); img.hidden = false; fallback.hidden = true; img.onerror = () => { img.hidden = true; fallback.hidden = false; }; }
-  else { img.hidden = true; fallback.hidden = false; }
+  const robotStage = Math.min(mistakes + 1, 6);
+  img.src = imageAssets.robots[player](robotStage); img.alt = `Player ${player} robot, ${mistakes} of 6 mistakes`; img.hidden = false; fallback.hidden = true;
+  img.onerror = () => { img.hidden = true; fallback.hidden = false; };
 }
 function setFeedback(title, message, type='neutral') { $('#feedback-title').textContent=title; $('#feedback-message').textContent=message; $('#feedback-banner').className=`feedback-banner ${type}`; }
 function showQuestionSummary() {

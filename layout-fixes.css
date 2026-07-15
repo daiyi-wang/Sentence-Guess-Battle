@@ -1,0 +1,35 @@
+/* Preserve the illustrated controls' native proportions instead of stretching
+   them to fill the play-board width. */
+.action-buttons {
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.75rem, 2vw, 1.25rem);
+}
+
+.image-action {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 680 / 363;
+  background-color: transparent;
+  background-size: contain;
+}
+
+.image-action.guess {
+  background-color: transparent;
+}
+
+.image-action.challenge {
+  aspect-ratio: 689 / 373;
+  background-color: transparent;
+}
+
+@media (max-width: 760px) {
+  .action-buttons {
+    grid-template-columns: minmax(0, 320px);
+  }
+
+  .image-action {
+    min-height: 0;
+  }
+}
