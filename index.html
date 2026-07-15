@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1677d2">
+  <title>Sentence Guess Battle</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="setup-screen" class="setup-screen" aria-labelledby="setup-title">
+      <img class="game-logo" src="images/logo/sentence-guess-battle-logo.png" alt="Sentence Guess Battle — Listen, Guess, and Complete the Sentence!">
+      <div class="setup-card">
+        <div class="setup-heading">
+          <p class="eyebrow">Teacher setup</p>
+          <h1 id="setup-title">Ready the classroom battle</h1>
+          <p>Choose the players and questions. Everything stays in this browser.</p>
+        </div>
+        <div class="setup-grid">
+          <label>Player 1 name<input id="player-1-name" maxlength="18" value="Student 1"></label>
+          <label>Player 2 name<input id="player-2-name" maxlength="18" value="Student 2"></label>
+          <label>Number of questions<select id="question-count"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+          <label>Speech language<select id="speech-language"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></label>
+        </div>
+        <details class="sentence-editor">
+          <summary>Edit sentence bank</summary>
+          <label>One English sentence per line<textarea id="sentence-bank-input" rows="6" spellcheck="true"></textarea></label>
+          <p class="field-help">Leave this unchanged to use the classroom-ready default bank.</p>
+        </details>
+        <button id="start-game" class="primary-button" type="button">Start game</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="game-screen" hidden aria-label="Sentence Guess Battle game">
+      <header class="game-header">
+        <img src="images/logo/sentence-guess-battle-logo.png" alt="Sentence Guess Battle" class="header-logo">
+        <div class="progress-block">
+          <span id="category-label" class="category-label">Category</span>
+          <strong id="question-progress">Question 1 / 5</strong>
+          <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+        </div>
+        <button id="sound-toggle" class="round-button" type="button" aria-pressed="false">Sound on</button>
+      </header>
+
+      <div class="battle-layout">
+        <article id="player-1-panel" class="player-panel player-one" aria-label="Player 1">
+          <span class="turn-badge">Your turn</span>
+          <img src="images/players/player-1-avatar.png" alt="Player 1 avatar" class="player-avatar">
+          <h2 id="player-1-display">Student 1</h2>
+          <div class="player-stats"><span>Score<strong id="player-1-score">0</strong></span><span>Mistakes<strong id="player-1-mistakes">0 / 6</strong></span></div>
+          <div class="robot-stage"><img id="player-1-robot" alt="Player 1 mistake robot" hidden><div id="player-1-fallback" class="mistake-pips" aria-label="No mistakes"></div></div>
+        </article>
+
+        <section class="play-board">
+          <div class="sentence-card">
+            <p id="turn-label" class="turn-label">Student 1's turn</p>
+            <div id="sentence-board" class="sentence-board" aria-label="Hidden sentence"></div>
+            <p id="sentence-meta" class="sentence-meta"></p>
+          </div>
+
+          <div id="feedback-banner" class="feedback-banner neutral" role="status" aria-live="polite">
+            <strong id="feedback-title">Choose an action</strong>
+            <span id="feedback-message">Guess a letter or challenge the complete sentence.</span>
+          </div>
+
+          <div id="action-panel" class="action-panel">
+            <div id="action-buttons" class="action-buttons">
+              <button id="guess-letter" class="image-action guess" type="button"><span>Guess a Letter</span></button>
+              <button id="challenge-sentence" class="image-action challenge" type="button"><span>Challenge the Sentence</span></button>
+            </div>
+            <div id="capture-panel" class="capture-panel" hidden>
+              <p id="capture-prompt">Say one letter.</p>
+              <div class="capture-row">
+                <button id="listen-button" class="listen-button" type="button">Start listening</button>
+                <label class="answer-field"><span>Or type the answer</span><input id="answer-input" autocomplete="off"></label>
+                <button id="review-answer" class="secondary-button" type="button">Review answer</button>
+              </div>
+              <button id="cancel-capture" class="text-button" type="button">Choose another action</button>
+            </div>
+            <div id="confirmation-panel" class="confirmation-panel" hidden>
+              <p>I heard:</p><strong id="recognized-text"></strong>
+              <div><button id="confirm-answer" class="confirm-button" type="button">Confirm</button><button id="try-again" class="retry-button" type="button">Try Again</button></div>
+            </div>
+          </div>
+
+          <div class="used-letters-panel"><span>Used letters</span><div id="used-letters" aria-label="Used letters">None yet</div></div>
+        </section>
+
+        <article id="player-2-panel" class="player-panel player-two" aria-label="Player 2">
+          <span class="turn-badge">Your turn</span>
+          <img src="images/players/player-2-avatar.png" alt="Player 2 avatar" class="player-avatar">
+          <h2 id="player-2-display">Student 2</h2>
+          <div class="player-stats"><span>Score<strong id="player-2-score">0</strong></span><span>Mistakes<strong id="player-2-mistakes">0 / 6</strong></span></div>
+          <div class="robot-stage"><img id="player-2-robot" alt="Player 2 mistake robot" hidden><div id="player-2-fallback" class="mistake-pips" aria-label="No mistakes"></div></div>
+        </article>
+      </div>
+
+      <details id="teacher-controls" class="teacher-controls">
+        <summary>Teacher controls</summary>
+        <div class="teacher-grid">
+          <button id="pause-game" type="button">Pause game</button><button id="switch-player" type="button">Switch player</button><button id="undo-action" type="button">Undo last result</button>
+          <button id="retry-listening" type="button">Retry recording</button><button id="show-answer" type="button">Show correct answer</button><button id="skip-question" type="button">Skip question</button>
+          <button id="restart-question" type="button">Restart question</button><button id="restart-game" type="button">Restart game</button><button id="return-setup" type="button">Return to setup</button>
+        </div>
+        <div class="teacher-entry"><label>Manual recognized answer<input id="teacher-answer" autocomplete="off"></label><button id="teacher-submit" type="button">Send to confirmation</button><button id="mark-correct" type="button">Mark sentence correct</button><button id="mark-incorrect" type="button">Mark sentence incorrect</button></div>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="summary-dialog" class="summary-dialog">
+    <div id="summary-content"></div>
+  </dialog>
+  <noscript>This game requires JavaScript. Please enable it and reload.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "sentence-guess-battle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python -m http.server 4185 --bind 127.0.0.1"
+  }
+}
